@@ -37,9 +37,19 @@ workflows:
           if [[ -n "${GOOGLE_WEB_CLIENT_ID:-}" ]]; then
             BUILD_DEFINES+=("--dart-define=GOOGLE_WEB_CLIENT_ID=${GOOGLE_WEB_CLIENT_ID}")
           else
-            echo "WARNING: GOOGLE_WEB_CLIENT_ID is not configured; Google sign-in will not be ready."
+            echo "WARNING: GOOGLE_WEB_CLIENT_ID is a   not configured; Google sign-in will not be ready."
           fi
-          flutter build apk --debug "${BUILD_DEFINES[@]}"
+          BUILD_DEFINES=()
+
+          if [[ -n "${API_BASES:-}" ]]; then
+            BUILD_DEFINES+=("--dart-define=API_BASES=${API_BASES}")
+          fi
+
+          if [[ -n "${GOOGLE_WEB_CLIENT_ID:-}" ]]; then
+            BUILD_DEFINES+=("--dart-define=GOOGLE_WEB_CLIENT_ID=${GOOGLE_WEB_CLIENT_ID}")
+          fi
+
+            flutter build apk --debug "${BUILD_DEFINES[@]}"
     artifacts:
       - android_app/build/app/outputs/flutter-apk/app-debug.apk
       - android_app/build/app/outputs/flutter-apk/*.apk.sha256
