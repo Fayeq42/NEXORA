@@ -1,0 +1,2 @@
+# WebRTC / TURN
+Run coturn with `use-auth-secret`; set the same secret as `TURN_SECRET`. The backend issues time-limited credentials at `GET /calls/turn-credentials`. Open UDP/TCP 3478, TCP 5349 and the relay range 49160-49200. Some networks block UDP; the TLS (turns:5349) entry is the fallback. Whether a given country or carrier works can only be learned by testing on real networks; none has been tested here.

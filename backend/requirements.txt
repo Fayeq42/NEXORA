@@ -1,0 +1,14 @@
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.32,<0.33
+sqlalchemy[asyncio]>=2.0,<2.1
+asyncpg
+aiosqlite
+alembic
+python-jose[cryptography]
+pydantic-settings
+argon2-cffi>=23.1
+google-auth
+requests
+firebase-admin
+redis>=5
+python-multipart

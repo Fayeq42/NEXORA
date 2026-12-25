@@ -1,0 +1,13 @@
+<resources>
+    <string name="ch_incoming">تماس‌های ورودی</string>
+    <string name="ch_incoming_desc">هنگام تماس گرفتن کسی با شما در نکسورا زنگ می‌خورد</string>
+    <string name="ch_missed">تماس‌های بی‌پاسخ</string>
+    <string name="ch_ongoing">تماس‌های جاری</string>
+    <string name="incoming_voice">تماس صوتی ورودی</string>
+    <string name="incoming_video">تماس تصویری ورودی</string>
+    <string name="incoming_test">درخواست آزمایش اتصال</string>
+    <string name="answer">پاسخ</string>
+    <string name="decline">رد کردن</string>
+    <string name="ongoing">تماس جاری</string>
+    <string name="missed_call">تماس بی‌پاسخ</string>
+</resources>

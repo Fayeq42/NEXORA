@@ -1,0 +1,50 @@
+# Codemagic workflow for NEXORA V5 (Flutter + generated Android/Kotlin overlay).
+# Add API_BASES and GOOGLE_WEB_CLIENT_ID as environment variables in Codemagic
+# before building a usable app. Firebase push additionally needs google-services.json.
+workflows:
+  nexora-android-debug:
+    name: NEXORA Android Debug APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Prepare Android project and apply NEXORA native overlay
+        script: |
+          #!/usr/bin/env bash
+          set -Eeuo pipefail
+          cd "$CM_BUILD_DIR"
+          test -f tools/apply_android_overlay.sh
+          bash tools/apply_android_overlay.sh
+      - name: Install Flutter dependencies
+        script: |
+          #!/usr/bin/env bash
+          set -Eeuo pipefail
+          cd "$CM_BUILD_DIR/android_app"
+          flutter pub get
+      - name: Build Android debug APK
+        script: |
+          #!/usr/bin/env bash
+          set -Eeuo pipefail
+          cd "$CM_BUILD_DIR/android_app"
+          BUILD_DEFINES=()
+          if [[ -n "${API_BASES:-}" ]]; then
+            BUILD_DEFINES+=("--dart-define=API_BASES=${API_BASES}")
+          else
+            echo "WARNING: API_BASES is not configured; app may use its placeholder backend URL."
+          fi
+          if [[ -n "${GOOGLE_WEB_CLIENT_ID:-}" ]]; then
+            BUILD_DEFINES+=("--dart-define=GOOGLE_WEB_CLIENT_ID=${GOOGLE_WEB_CLIENT_ID}")
+          else
+            echo "WARNING: GOOGLE_WEB_CLIENT_ID is not configured; Google sign-in will not be ready."
+          fi
+          flutter build apk --debug "${BUILD_DEFINES[@]}"
+    artifacts:
+      - android_app/build/app/outputs/flutter-apk/app-debug.apk
+      - android_app/build/app/outputs/flutter-apk/*.apk.sha256
+    cache:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $CM_BUILD_DIR/android_app/.dart_tool
+        - $HOME/.gradle/caches
