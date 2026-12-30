@@ -13,9 +13,9 @@ workflows:
       java: 17
       # Optional build settings. Leave them commented out and the build still works (placeholder API endpoint, no Google ID token).
       # Codemagic rejects empty values, so only add a variable when you have a real value. These are public, not secrets.
-      # vars:
-      #   API_BASES: "https://api.example.com,https://api2.example.net"   # comma-separated HTTPS API base URLs
-      #   GOOGLE_WEB_CLIENT_ID: "1234567890-abc.apps.googleusercontent.com" # WEB OAuth client ID from Google Cloud
+       vars:
+         API_BASES: "https://nexora-api-r522.onrender.com"   # comma-separated HTTPS API base URLs
+         GOOGLE_WEB_CLIENT_ID: "1056410959523-d07dljlk8pl60irglm5j6kj191mqdv07.apps.googleusercontent.com" # WEB OAuth client ID from Google Cloud
       # Optional secret for Firebase push: base64 of google-services.json in a variable named GOOGLE_SERVICES_JSON_BASE64
       # (mark it "secure"). Variables entered in the UI must be imported through a group: create the group in Codemagic,
       # then uncomment the next two lines and use your group name.
