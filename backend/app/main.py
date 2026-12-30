@@ -18,6 +18,7 @@ import asyncio, hmac, logging
 from fastapi import Query, Response
 from .push import send_call_push
 from .signaling import hub, handle
+from . import auth_email, wsticket, prodcheck
 
 logging_conf.setup(settings.log_level)
 log = logging.getLogger("nexora.api")
@@ -64,7 +65,6 @@ def verify_google(token: str) -> dict:  # patched in tests
     return google_verify.default_verify(token, settings.google_client_id)
 
 from .deps import session_active, current_user, current_user_sid, public, issue_tokens as issue, revoke_family, revoke_user_sessions, aware, utcnow
-from . import auth_email, wsticket, prodcheck
 
 async def get_by_username(db, username: str) -> User:
     u = (await db.execute(select(User).where(User.username == username.lower().lstrip("@")))).scalar_one_or_none()
