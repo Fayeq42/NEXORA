@@ -1,0 +1,13 @@
+<resources>
+    <string name="ch_incoming">Incoming calls</string>
+    <string name="ch_incoming_desc">Rings when someone calls you on NEXORA</string>
+    <string name="ch_missed">Missed calls</string>
+    <string name="ch_ongoing">Ongoing calls</string>
+    <string name="incoming_voice">Incoming voice call</string>
+    <string name="incoming_video">Incoming video call</string>
+    <string name="incoming_test">Connectivity test request</string>
+    <string name="answer">Answer</string>
+    <string name="decline">Decline</string>
+    <string name="ongoing">Ongoing call</string>
+    <string name="missed_call">Missed call</string>
+</resources>

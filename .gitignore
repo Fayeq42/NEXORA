@@ -1,0 +1,11 @@
+.env
+*.pem
+__pycache__/
+.dart_tool/
+build/
+google-services.json
+firebase-service-account.json
+secrets/
+media/
+*.db
+android_app/android/
